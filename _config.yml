@@ -139,6 +139,8 @@ external_sources:
   - name: The AI Evaluation Substack · Contributor
     categories: [external-posts]
     posts:
+      - url: https://aievaluation.substack.com/p/2026-november-ai-evaluation-digest
+        published_date: 2026-11-27
       - url: https://aievaluation.substack.com/p/2026-september-ai-evaluation-digest
         published_date: 2026-09-25
 
