@@ -30,7 +30,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/cv/";
           },
-        },{id: "post-anticipating-change-and-ensuring-ai-safety-cam-dtp",
+        },{id: "post-just-a-moment",
+        
+          title: 'Just a moment... <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.open("https://aievaluation.substack.com/p/2026-november-ai-evaluation-digest", "_blank");
+          
+        },
+      },{id: "post-anticipating-change-and-ensuring-ai-safety-cam-dtp",
         
           title: 'Anticipating change and ensuring AI safety - CAM-DTP <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
         
@@ -101,6 +112,12 @@ ninja.data = [{
           description: "",
           section: "News",},{id: "news-i-wrote-a-blog-post-reflecting-on-my-time-at-the-uk-ai-security-institute-and-why-ai-evaluation-is-important-but-tricky-to-get-right",
           title: 'I wrote a blog post reflecting on my time at the UK AI...',
+          description: "",
+          section: "News",},{id: "news-play-happy-birthday-slowly-enough-and-we-stop-recognising-it-typically-at-1-2s-per-note-do-multimodal-llms-have-a-similar-limit-in-our-preprint-we-use-melody-recognition-to-measure-duration-perception-in-these-models-and-compare-their-limits-with-ours",
+          title: 'Play “Happy Birthday” slowly enough and we stop recognising it, typically at 1–2s...',
+          description: "",
+          section: "News",},{id: "news-november-s-ai-evaluation-digest-is-out-this-month-s-hot-topic-is-rsi-and-how-to-measure-it-oai-s-rsi-report-feels-incongruous-next-to-the-redacted-metr-report-on-rsi-at-anthropic",
+          title: 'November’s AI Evaluation Digest is out. This month’s hot topic is RSI and...',
           description: "",
           section: "News",},{id: "projects-project-1",
           title: 'project 1',
