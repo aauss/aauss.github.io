@@ -116,7 +116,7 @@ ninja.data = [{
           section: "News",},{id: "news-play-happy-birthday-slowly-enough-and-we-stop-recognising-it-typically-at-1-2s-per-note-do-multimodal-llms-have-a-similar-limit-in-our-preprint-we-use-melody-recognition-to-measure-duration-perception-in-these-models-and-compare-their-limits-with-ours",
           title: 'Play “Happy Birthday” slowly enough and we stop recognising it, typically at 1–2s...',
           description: "",
-          section: "News",},{id: "news-november-s-ai-evaluation-digest-is-out-this-month-s-hot-topic-is-rsi-and-how-to-measure-it-oai-s-rsi-report-feels-incongruous-next-to-the-redacted-metr-report-on-rsi-at-anthropic",
+          section: "News",},{id: "news-november-s-ai-evaluation-digest-is-out-this-month-s-hot-topic-is-rsi-and-how-to-measure-it-approaches-vary-vastly-for-example-oai-s-rsi-report-feels-incongruous-next-to-the-redacted-metr-report-on-rsi-at-anthropic",
           title: 'November’s AI Evaluation Digest is out. This month’s hot topic is RSI and...',
           description: "",
           section: "News",},{id: "projects-project-1",
