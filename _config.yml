@@ -128,6 +128,8 @@ disqus_shortname: al-folio # put your disqus shortname
 
 # External sources.
 # Add individual posts below with their original publication dates.
+# Optional per-post fields (title, description, read_time) skip remote HTML scraping
+# when title is set (recommended for sites behind Cloudflare/bot protection).
 # Sources can also use rss_url to import every post from an RSS feed.
 # Optional: Set default categories and tags for posts from each source.
 external_sources:
@@ -136,13 +138,21 @@ external_sources:
     posts:
       - url: https://www.cam-dtp.ac.uk/current-students/student-blogs/anticipating-change-and-ensuring-ai-safety/
         published_date: 2026-11-11
+        title: "Anticipating change and ensuring AI safety - CAM-DTP"
+        read_time: 5
   - name: The AI Evaluation Substack · Contributor
     categories: [external-posts]
     posts:
       - url: https://aievaluation.substack.com/p/2026-november-ai-evaluation-digest
         published_date: 2026-11-27
+        title: '2026 November "AI Evaluation" Digest'
+        description: "Sabotage the evaluations!"
+        read_time: 13
       - url: https://aievaluation.substack.com/p/2026-september-ai-evaluation-digest
         published_date: 2026-09-25
+        title: '2026 September "AI Evaluation" Digest'
+        description: "Almost Famous"
+        read_time: 14
 
 # -----------------------------------------------------------------------------
 # Newsletter

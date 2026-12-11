@@ -61,12 +61,14 @@ module ExternalPosts
       doc = Jekyll::Document.new(
         path, { :site => site, :collection => site.collections['posts'] }
       )
+      doc.data['layout'] = 'external-post'
       doc.data['external_source'] = source_name
       doc.data['title'] = content[:title]
       doc.data['feed_content'] = content[:content]
       doc.data['description'] = content[:summary]
       doc.data['date'] = content[:published]
       doc.data['redirect'] = url
+      doc.data['read_time'] = content[:read_time] if content[:read_time]
       
       # Apply default categories and tags from source configuration
       if src['categories'] && src['categories'].is_a?(Array) && !src['categories'].empty?
@@ -82,8 +84,20 @@ module ExternalPosts
 
     def fetch_from_urls(site, src)
       src['posts'].each do |post|
-        puts "...fetching #{post['url']}"
-        content = fetch_content_from_url(post['url'])
+        if post['title']
+          puts "...using configured metadata for #{post['url']}"
+          content = {
+            title: post['title'],
+            content: post['content'] || '',
+            summary: post['description'] || post['summary'],
+            read_time: post['read_time']
+          }
+        else
+          puts "...fetching #{post['url']}"
+          content = fetch_content_from_url(post['url'])
+          content[:summary] = post['description'] if post.key?('description')
+          content[:read_time] = post['read_time'] if post['read_time']
+        end
         content[:published] = parse_published_date(post['published_date'])
         create_document(site, src['name'], post['url'], content, src)
       end
@@ -101,10 +115,18 @@ module ExternalPosts
     end
 
     def fetch_content_from_url(url)
-      html = HTTParty.get(url).body
-      parsed_html = Nokogiri::HTML(html)
+      response = HTTParty.get(url)
+      unless response.success?
+        raise "Failed to fetch #{url} (HTTP #{response.code}). Set 'title' (and optionally 'description', 'read_time') in _config.yml to skip remote scraping."
+      end
 
-      title = parsed_html.at('head title')&.text.strip || ''
+      parsed_html = Nokogiri::HTML(response.body)
+
+      title = parsed_html.at('head title')&.text&.strip || ''
+      if title.empty? || title.casecmp?('Just a moment...')
+        raise "Received invalid or challenge page title ('#{title}') from #{url}. Set 'title' (and optionally 'description', 'read_time') in _config.yml to skip remote scraping."
+      end
+
       description = parsed_html.at('head meta[name="description"]')&.attr('content')
       description ||= parsed_html.at('head meta[name="og:description"]')&.attr('content')
       description ||= parsed_html.at('head meta[property="og:description"]')&.attr('content')
